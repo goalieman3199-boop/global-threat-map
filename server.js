@@ -45,7 +45,7 @@ async function getIntel() {
 function serveStatic(req,res){
   const url=new URL(req.url,'http://localhost'); let p=url.pathname==='/'?'/index.html':url.pathname;
   if(p.includes('..')) return res.writeHead(400).end();
-  const file=path.join(__dirname,'public',p);
+  const file=path.join(__dirname,p);
   fs.readFile(file,(err,data)=>{if(err)return res.writeHead(404).end('Not found'); const ext=path.extname(file); const ct={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}[ext]||'application/octet-stream'; res.writeHead(200,{'Content-Type':ct,'Cache-Control':'no-cache'});res.end(data);});
 }
 const server=http.createServer(async(req,res)=>{
